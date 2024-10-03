@@ -2,9 +2,9 @@
 ##### Autumn/Winter 2024/25
 ----
 
-Group Id: **G00**
+Group Id: **G14d1**
 
 Members:
- - 11111 - Name1 Surname1
- - 22222 - Name2 Surname2
- - 33333 - Name3 Surname3
+ - 50546 - Rafael Nicolau
+ - 50561 - Mário Carvalho
+
