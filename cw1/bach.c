@@ -56,7 +56,7 @@ void exec_cmd(char * command) {
         }
 
         execvp(args[0],args);
-        perror("execvp failed");  //error if exec fails
+        perror("execvp failed");  // Error if exec fails
         exit(EXIT_FAILURE);
     } else if (p > 0) { //parent process
         wait(NULL);
@@ -101,30 +101,59 @@ void exec_pipe(char * input){
 
 }
 
-int main(){
+int is_all_whitespace(const char *str) {
+    while (*str) {
+        if (!isspace(*str)) {
+            return FALSE;
+        }
+        str++;
+    }
+    return TRUE; 
+}
+
+int main() {
     char input[MAX_LINE];
-    char cwd[256];
+    char workingDirectory[256];
 
     while (TRUE) {
+        // Display prompt with current working directory
+        printf("%s$ ", getcwd(workingDirectory, sizeof(workingDirectory)));
 
-        printf("%s$ ", getcwd(cwd, sizeof cwd));
+        // Read user input
         if (fgets(input, MAX_LINE, stdin) == NULL) {
             break;
         }
 
-        input[strcspn(input, "\n")] = 0; // Remove newline character
+        // Remove newline character
+        input[strcspn(input, "\n")] = 0;
 
+        // Ignore empty or whitespace-only input
+        if (is_all_whitespace(input)) {
+            continue;
+        }
+
+        // Handle exit command
         if (strcmp(input, "exit") == 0) {
             break;
         }
 
+        // Handle 'cd' command
         char cmp[MAX_LINE];
-        strcpy(cmp,input);
-        if (strcmp(strtok(cmp, " "),"cd") == 0){
-            char * directory = strtok(NULL," ");
-            chdir(directory);
+        strcpy(cmp, input);
+        char *command = strtok(cmp, " ");
+
+        if (strcmp(command, "cd") == 0) {
+            char *directory = strtok(NULL, " ");
+            if (directory == NULL) {
+                directory = getenv("HOME");  // Default to HOME if no argument is provided
+            }
+            if (chdir(directory) != 0) {
+                perror("cd failed"); // Provide feedback on failure
+            }
             continue;
         }
+
+        // Execute commands with or without pipes
         if (strchr(input, '|')) {
             exec_pipe(input);
         } else {
