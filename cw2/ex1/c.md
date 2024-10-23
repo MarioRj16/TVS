@@ -4,4 +4,4 @@
 
 ----
 
-<!-- Write your answer here. -->
+The Page-Fault Exception (#PF) entry is relevant because it directly relates to what happens when the Present (P) bit is 0. When the bit is cleared, the processor cannot continue normal execution until the page fault is handled, either by loading the missing page or terminating the process if the access is invalid.

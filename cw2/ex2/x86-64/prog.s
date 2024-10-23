@@ -9,18 +9,18 @@ data:   .byte  47, 101, 116,  99
         .text
         .globl _start
 _start:
-        movq $-100, %rdi
-        leaq data(%rip), %rsi
-        xorq %rdx, %rdx
-        movq $257, %rax
-        syscall
+        movq $-100, %rdi #rdi -> 1st arg ##dirfd
+        leaq data(%rip), %rsi #rip -> instruction pointer #rsi -> 2st arg ##pathname
+        xorq %rdx, %rdx # rdx -> 3rd arg ##flags
+        movq $257, %rax #rax -> return arg
+        syscall ## 257 syscall is openat
 
         movq %rax, %r15
 
         movq %r15, %rdi
         xorq %rsi, %rsi
         movq $2, %rdx
-        movq $8, %rax
+        movq $8, %rax ##  Lseek
         syscall
 
         movq %rax, %r14
