@@ -6,4 +6,4 @@ else
     echo "[-] - Test failed"
 fi
 
-rm prog prog.o
+make clean > /dev/null
