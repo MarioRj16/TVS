@@ -3,6 +3,8 @@
 # Set the PID (replace with the actual PID of the process you want to monitor)
 PID=38823
 
+mkdir tests
+
 # Capture the memory info from smaps into test files
 cat /proc/$PID/smaps > tests/test1.txt
 read -p "Press Enter to continue and capture memory info for test2..."
