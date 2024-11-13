@@ -68,7 +68,7 @@ int main() {
 	// e
 
 	for (int i = 0; i < 128 * 1024; i++) {
-		((char*)new_data)[i] = 42;  // Write to the new data region (128KB)
+		((char*)new_data)[i] = 1;  // Write to the new data region (128KB)
 	}
 
 	printf("END (press ENTER to continue)"); getchar();

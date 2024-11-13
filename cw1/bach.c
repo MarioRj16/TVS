@@ -13,6 +13,7 @@
 
 #define MAX_LINE 80
 #define MAX_ARGS 10
+#define MAX_NUMBER_OF_CHILDREN 20
 
 
 char *trim(char *str) {
@@ -43,27 +44,22 @@ void exec_cmd(char * command) {
 
 
     args[i] = NULL; //terminate array with NULL
-    int p = fork();
-    if (p == 0) { //child process
-        if (final != NULL) {
-            int fd = open(trim(final), O_WRONLY | O_CREAT | O_TRUNC, 0644);  //open the file for writing
-            if (fd == -1) {
-                perror("open failed");
-                exit(EXIT_FAILURE);
-            }
-            dup2(fd, STDOUT_FILENO);  //redirect stdout to the file
-            close(fd);  //close the file descriptor after redirecting
-        }
 
-        execvp(args[0],args);
-        perror("execvp failed");  // Error if exec fails
-        exit(EXIT_FAILURE);
-    } else if (p > 0) { //parent process
-        wait(NULL);
-    } else { //fork failed
-        perror("fork failed");
-        exit(EXIT_FAILURE);
+
+    if (final != NULL) {
+        int fd = open(trim(final), O_WRONLY | O_CREAT | O_TRUNC, 0644);  //open the file for writing
+        if (fd == -1) {
+            perror("open failed");
+            exit(EXIT_FAILURE);
+        }
+        dup2(fd, STDOUT_FILENO);  //redirect stdout to the file
+        close(fd);  //close the file descriptor after redirecting
     }
+
+    execvp(args[0],args);
+    perror("execvp failed");  // Error if exec fails
+    exit(EXIT_FAILURE);
+
 }
 
 
@@ -77,9 +73,11 @@ void exec_pipe(char * input){
     }
     int fd[2];
     int inputCommand = 0;
+    int children[MAX_NUMBER_OF_CHILDREN];
     for (int i = 0; i < num_execs ; i++){
         pipe(fd); //create pipe
         pid_t p = fork();
+        children[i] = p;
         if (p == 0){ //child process
             dup2(inputCommand,0);
             if(i < num_execs - 1){ //copy input to stdout if not last
@@ -90,13 +88,15 @@ void exec_pipe(char * input){
             exec_cmd(execs[i]);
             exit(EXIT_FAILURE);
         } else if (p > 0){ //parent process
-            wait(NULL);
             close(fd[1]); //close write
             inputCommand = fd[0]; //save input for next
         }else{ //fork failed
             perror("fork failed");
             exit(EXIT_FAILURE);
         }
+    }
+    for (int i = 0; i < num_execs; i++){
+      waitpid(children[i], NULL, 0);
     }
 
 }

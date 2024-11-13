@@ -6,5 +6,6 @@
 
 ### RESPONSE
 
-Knowing that the current physical address limit is 52 bits, that can address a maximum of 4 PB(since it can address to 2^(number of bits) in this case 52). It would need to increase that limit to 56 (2^56 +-= 56 PB) in the page table entries(PML4E, PDPTE, PDE, and PTE).
+Knowing that the current physical address limit is 52 bits, that can address a maximum of 4 PB(since it can address to 2^(number of bits) in this case 52). 
+It would need to increase that limit to 56 (2^56 +-= 56 PB) in the page table entries(PML4E, PDPTE, PDE, and PTE).
 
