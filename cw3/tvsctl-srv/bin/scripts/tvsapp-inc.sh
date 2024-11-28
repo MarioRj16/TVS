@@ -44,7 +44,6 @@ sed -i "/upstream $UPSTREAM_NAME {/,/}/s/}/$NEW_SERVERS}/" "/etc/nginx/sites-ava
 
 # Start the services for the new ports
 for PORT in $NEW_PORTS; do
-    # Assuming your services are named like "service-name-port" (adjust as needed)
     SERVICE_NAME="tvsapp@$PORT"
     echo "Starting service for port $PORT..."
     systemctl start "$SERVICE_NAME"
