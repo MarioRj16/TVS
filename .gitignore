@@ -28,6 +28,7 @@
 !Makefile
 !CMakeLists.txt
 
+!tvsapp
 !*.h
 !*.c
 

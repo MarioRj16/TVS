@@ -52,13 +52,14 @@ echo "Reloading systemd..."
 systemctl daemon-reload
 
 echo "Enabling and starting the socket..."
-if systemctl is-enabled --quiet tvsctld.socket; then
+if systemctl is-active --quiet tvsctld.socket; then
   systemctl restart tvsctld.socket
 else
   echo "Starting tvsctld.socket..."
   systemctl start tvsctld.socket
 fi
 
+cp tvsctl-srv/etc/nginx/tvsapp "$NGINX_DIR/"
 # TODO: Should we start nginx if it's not running?
 if systemctl is-active --quiet nginx; then
   echo "Nginx is already running."

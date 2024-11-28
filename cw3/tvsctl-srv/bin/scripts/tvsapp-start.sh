@@ -7,6 +7,7 @@ fi
 
 CONFIG_FILE="tvsapp"
 
+touch "/etc/nginx/sites-available/$CONFIG_FILE"
 
 PORTS=$(grep -oP 'server localhost:\K[0-9]+' "/etc/nginx/sites-available/$CONFIG_FILE")
 
@@ -15,7 +16,7 @@ if systemctl is-active --quiet elasticsearch; then
     echo "Database service: elasticsearch is already running."
 else
     echo "Starting database service: elasticsearch..."
-    #systemctl start elasticsearch
+    systemctl start elasticsearch
 fi
 
 for PORT in $PORTS; do

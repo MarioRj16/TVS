@@ -34,7 +34,7 @@ done
 # Stop Elasticsearch DB if the -d flag is provided
 if $STOP_DB; then
     echo "Stopping database service: $DB_SERVICE..."
-    ## systemctl stop "$DB_SERVICE"
+    systemctl stop "$DB_SERVICE"
 fi
 
 rm /etc/nginx/sites-enabled/$CONFIG_FILE
