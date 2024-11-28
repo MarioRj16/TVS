@@ -32,7 +32,7 @@ func main() {
 
 	buf := make([]byte, 4096)
 	n, err := conn.Read(buf)
-	if err != nil {
+	if err != nil && err.Error() != "EOF" {
 		fmt.Println("Error reading response:", err)
 		os.Exit(1)
 	}
