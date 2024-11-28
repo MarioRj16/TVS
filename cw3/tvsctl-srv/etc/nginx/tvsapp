@@ -1,0 +1,15 @@
+upstream cluster {
+    server localhost:55555;
+}
+
+server {
+  listen 44444 default_server;
+  listen [::]:44444 default_server;
+  root /var/www/html;
+  server_name _;
+
+  location / {
+    proxy_pass http://cluster;
+  }
+
+}
