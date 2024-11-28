@@ -1,0 +1,12 @@
+[Unit]
+Description=TVS Control Application
+Requires=nginx.service
+Requires=tvsctld.socket
+
+[Service]
+ExecStart=/opt/isel/tvs/tvsapp/bin/tvsctld
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
+

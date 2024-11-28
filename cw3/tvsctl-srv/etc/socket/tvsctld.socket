@@ -1,0 +1,11 @@
+[Unit]
+Description=Socket for TVS Controller Daemon
+
+[Socket]
+ListenStream=/run/isel/tvsctld/request
+SocketMode=0660
+SocketUser=root
+SocketGroup=tvsgroup
+
+[Install]
+WantedBy=sockets.target

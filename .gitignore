@@ -9,6 +9,7 @@
 # - Build files   : Makefile, CMakeLists.txt
 # - C source code : *.h,*.c
 # - Assembly code : *.s, *.asm
+# - Go code: *.go
 # - Documentation : Markdown (*.md) or Asciidoc (*.adoc)
 # - Image files   : *.png, *.jpg, *.svg, *.drawio
 # - PDF files     : *.pdf
@@ -27,11 +28,14 @@
 !Makefile
 !CMakeLists.txt
 
+!tvsapp
 !*.h
 !*.c
 
 !*.s
 !*.asm
+
+!*.go
 
 !*.md
 !*.adoc
