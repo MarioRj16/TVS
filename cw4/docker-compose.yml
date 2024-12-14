@@ -1,0 +1,28 @@
+services:
+  datastore:
+    image: elasticsearch:8.16.1
+    container_name: datastore
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    volumes:
+      - ./data:/usr/share/elasticsearch/data
+
+  webapp:
+    image: webapp
+    build: 
+      context: tvsapp
+      dockerfile: Dockerfile
+    environment:
+      - ELASTIC_URL=http://datastore:9200
+    depends_on:
+      - datastore
+
+  entry:
+    image: nginx:alpine
+    ports:
+      - "2024:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+        - webapp

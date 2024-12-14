@@ -7,7 +7,7 @@ COPY package.json .
 RUN npm install
 
 COPY tvsapp.js .
-COPY files .
+COPY files ./files
 
 RUN chown -R node:node /home/node
 
