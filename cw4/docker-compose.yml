@@ -6,17 +6,21 @@ services:
       - discovery.type=single-node
       - xpack.security.enabled=false
     volumes:
-      - ./data:/usr/share/elasticsearch/data
+      - storage-data:/usr/share/elasticsearch/data
+    networks:
+      - backend
 
   webapp:
     image: webapp
-    build: 
+    build:
       context: tvsapp
       dockerfile: Dockerfile
     environment:
       - ELASTIC_URL=http://datastore:9200
-    depends_on:
-      - datastore
+    networks:
+      - frontend
+      - backend
+
 
   entry:
     image: nginx:alpine
@@ -24,5 +28,12 @@ services:
       - "2024:80"
     volumes:
       - ./default.conf:/etc/nginx/conf.d/default.conf
-    depends_on:
-        - webapp
+    networks:
+      - frontend
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  storage-data:
